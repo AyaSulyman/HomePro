@@ -10,6 +10,7 @@ import FooterSection from "@/components/FooterSection/FooterSection";
 import FeaturesSection from "@/components/FeaturesSection/FeaturesSection";
 import TestimonialSlider from "@/components/TestimonialSlider/TestimonialSlider";
 
+
 export default function Home() {
   return (
     <>
