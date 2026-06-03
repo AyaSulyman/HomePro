@@ -1,0 +1,163 @@
+// Brand Theme Variables
+$text-dark: #161921;
+$text-muted: #64697e;
+$navy-bg: #142257;
+$sky-blue: #15b2f5;
+$white: #ffffff;
+
+.servicesSection {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 20px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  box-sizing: border-box;
+}
+
+.headerArea {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.sectionTitle {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: $text-dark;
+  margin: 0 0 16px 0;
+  letter-spacing: -0.5px;
+}
+
+.sectionSubtitle {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: $text-muted;
+  margin: 0;
+  font-weight: 400;
+  
+  @media (max-width: 640px) {
+    br {
+      display: none;
+    }
+  }
+}
+
+.servicesGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px 30px;
+  justify-items: center;
+
+ 
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+
+  @media (max-width: 580px) {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+.serviceBox {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;        
+  width: 100%;
+  max-width: 250px;      
+}
+
+.iconContainer {
+  background-color: $navy-bg;
+  color: $white;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 10px rgba(20, 34, 87, 0.15);
+}
+
+.serviceTitle {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: $text-dark;
+  margin: 0 0 10px 0;
+}
+
+.serviceDescription {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: $text-muted;
+  margin: 0;
+}
+
+
+.ctaCard {
+  background-color: $sky-blue;
+  color: $white;
+  border-radius: 24px;
+  padding: 30px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(21, 178, 245, 0.3);
+  min-height: 220px;
+  width: 300px;
+ height:  152px;
+  box-sizing: border-box;
+
+  @media (max-width: 1024px) {
+    min-height: auto;
+  }
+}
+
+.ctaContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.ctaTitle {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 0 0 10px 0;
+  letter-spacing: -0.2px;
+}
+
+.ctaText {
+  font-size: 0.88rem;
+  line-height: 1.4;
+  margin: 0 0 24px 0;
+  max-width: 200px;
+  opacity: 0.95;
+}
+
+.ctaButton {
+  background-color: $white;
+  color: $sky-blue;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 14px 0;
+  width: 100%;
+  max-width: 220px;
+  border-radius: 50px;
+  text-decoration: none;
+  display: block;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}

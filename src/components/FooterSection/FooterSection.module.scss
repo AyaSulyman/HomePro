@@ -1,0 +1,468 @@
+// Brand Theme Elements
+$navy-dark: #0f1a42;
+$blue-sky: #13b0ff;
+$white: #ffffff;
+$muted-white: rgba(255, 255, 255, 0.75);
+
+.wrapper {
+  width: 100%;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: $white;
+}
+
+.ctaBanner {
+  background-color: $navy-dark;
+  color: $white;
+  padding: 80px 40px 0 40px;
+  overflow: visible; 
+  position: relative;
+
+  .topNotch {
+    position: absolute;
+    top: -1px;
+    left: 12%;
+    width: 290px;
+    height: 36px;
+    background-color: $white;
+    clip-path: polygon(0 0, 16px 100%, calc(100% - 16px) 100%, 100% 0);
+    z-index: 10;
+  }
+
+  @media (max-width: 768px) {
+    padding: 60px 20px 0 20px;
+  }
+}
+
+.ctaContainer {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 40px;
+  position: relative;
+
+  @media (max-width: 992px) {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
+
+.ctaContent {
+  padding-bottom: 80px;
+
+  @media (max-width: 992px) {
+    padding-bottom: 20px;
+  }
+}
+
+.ctaTitle {
+  font-size: 3.2rem;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 24px 0;
+  letter-spacing: -0.02em;
+
+  @media (max-width: 1200px) {
+    font-size: 2.8rem;
+  }
+  @media (max-width: 576px) {
+    font-size: 2.1rem;
+  }
+}
+
+.featuresRow {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.featureItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  color: $blue-sky;
+  font-weight: 600;
+
+  span {
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 400;
+  }
+}
+
+.callButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background-color: $blue-sky;
+  color: $white;
+  padding: 6px 6px 6px 28px; 
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1.05rem;
+  text-decoration: none;
+  width: fit-content;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: darken($blue-sky, 5%);
+    transform: translateY(-1px);
+  }
+
+  .phoneCircle {
+    background-color: $white;
+    color: $blue-sky;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.ctaImageColumn {
+  position: relative;
+  height: 440px;
+  width: 100%;
+  align-self: flex-end;
+
+  @media (max-width: 1200px) {
+    height: 390px;
+  }
+  @media (max-width: 992px) {
+    height: 380px;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  @media (max-width: 480px) {
+    height: 280px;
+  }
+}
+
+.imageComposition {
+  position: relative;
+  width: 100%;
+  height: 100%;
+
+  .houseImg {
+    position: absolute;
+    bottom: 0;
+    right: -40px;
+    width: 480px;
+    height: 380px;
+    object-fit: contain;
+    z-index: 1;
+    opacity: 0.55;
+    mix-blend-mode: luminosity; 
+
+    @media (max-width: 1200px) {
+      width: 400px;
+      height: 320px;
+    }
+    @media (max-width: 992px) {
+      display: none;
+    }
+  }
+
+  .manImg {
+    position: absolute;
+    bottom: -20px;
+    right: 50px;
+    width: 500px;
+    height: 485px;
+    object-fit: contain;
+    z-index: 2;
+    opacity: 0.8;
+
+    @media (max-width: 1200px) {
+      width: 420px;
+      height: 410px;
+      right: 20px;
+    }
+    @media (max-width: 992px) {
+      right: calc(50% - 130px) !important;
+      width: 290px !important;
+      height: 380px !important;
+    }
+    @media (max-width: 480px) {
+      right: calc(50% - 110px) !important;
+      width: 220px !important;
+      height: 300px !important;
+    }
+  }
+
+  .floatingBadge {
+    position: absolute;
+    top: 50%;
+    left: -18%;
+    background: #00a2ff;
+    width: 80px;
+    height: 80px;
+    border-radius: 22px;
+    z-index: 3;
+    box-shadow: 0 14px 35px rgba(0, 162, 255, 0.55),
+                inset 0 2px 4px rgba(255, 255, 255, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    @media (max-width: 1200px) {
+      left: -5%;
+    }
+    @media (max-width: 992px) {
+      left: 10%;
+      top: 40%;
+    }
+    @media (max-width: 480px) {
+      left: 5%;
+      width: 65px;
+      height: 65px;
+    }
+  }
+}
+
+// --- FOOTER ELEMENTS ---
+.footerMain {
+  background-color: $blue-sky;
+  color: $white;
+  padding: 0 50px 50px 50px;
+  position: relative;
+
+  @media (max-width: 768px) {
+    padding: 0 20px 40px 20px;
+  }
+}
+
+.newsletterBar {
+  max-width: 1050px;
+  margin-left: 60px;
+  background-color: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 24px;
+  padding: 36px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transform: translateY(20%);
+  margin-bottom: 60px;
+  gap: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 10px 30px rgba(15, 26, 66, 0.04);
+
+  .newsletterLeft {
+    h3 {
+      font-size: 1.45rem;
+      margin: 0 0 6px 0;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    p {
+      margin: 0;
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+  }
+
+  @media (max-width: 1200px) {
+    margin-left: 0;
+  }
+
+  @media (max-width: 992px) {
+    flex-direction: column;
+    padding: 30px 24px;
+    text-align: center;
+    transform: translateY(-35px);
+    margin-bottom: 40px;
+  }
+}
+
+.newsletterForm {
+  display: flex;
+  background-color: $white;
+  padding: 6px;
+  border-radius: 50px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+
+  .emailInput {
+    flex: 1;
+    border: none;
+    padding: 0 24px;
+    font-size: 1rem;
+    border-radius: 50px;
+    outline: none;
+    color: #1f2937;
+    background: transparent;
+    width: 40%; // Prevents mobile layout distortion from hidden text overflows
+
+    &::placeholder {
+      color: #9ca3af;
+    }
+    @media (max-width: 480px) {
+      padding: 0 12px;
+    }
+  }
+
+  .subscribeBtn {
+    background-color: $blue-sky;
+    color: $white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+    white-space: nowrap;
+
+    &:hover {
+      background-color: darken($blue-sky, 6%);
+    }
+
+    @media (max-width: 480px) {
+      padding: 12px 20px;
+    }
+  }
+}
+
+.footerGrid {
+  max-width: 1140px;
+  margin: -10px auto 60px auto;
+  display: grid;
+  grid-template-columns: 2.2fr 1fr 1fr;
+  gap: 60px;
+
+  @media (max-width: 992px) {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+}
+
+.brandColumn {
+  .logoRow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+
+    .logoIcon {
+      background-color: $white;
+      color: $blue-sky;
+      padding: 6px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+  }
+
+  .brandDesc {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 28px;
+    max-width: 340px;
+    
+    @media (max-width: 992px) {
+      max-width: 100%;
+    }
+  }
+}
+
+.socials {
+  display: flex;
+  gap: 18px;
+
+  a {
+    color: $white;
+    opacity: 0.85;
+    transition: all 0.2s ease;
+
+    &:hover {
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+  }
+}
+
+.linksGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+  }
+
+  a {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    font-size: 1rem;
+    transition: opacity 0.15s ease;
+
+    &:hover {
+      opacity: 1;
+      color: $white;
+    }
+  }
+}
+
+.copyright {
+  max-width: 1140px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.8);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 30px;
+}
+
+
+.logoRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+
+  .logoIcon {
+    background-color: $white;
+    width: 36px;  
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0; 
+
+    img {
+      width: 22px !important;
+      height: 22px !important;
+      object-fit: contain;
+    }
+  }
+
+  h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: $white;
+  }
+}

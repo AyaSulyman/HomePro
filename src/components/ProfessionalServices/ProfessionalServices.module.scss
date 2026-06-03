@@ -1,0 +1,130 @@
+$text-dark: #171921;
+$text-secondary: #545971;
+$brand-blue: #15B2F5;
+$accent-navy: #1F3584;
+$white: #FFFFFF;
+
+.sectionContainer {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 80px 20px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  box-sizing: border-box;
+  margin-top: 50px;
+}
+
+.gridContainer {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 60px;
+  align-items: center;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+
+.contentColumn {
+  display: flex;
+  flex-direction: column;
+}
+
+.heading {
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: $text-dark;
+  margin: 0 0 20px 0;
+  letter-spacing: -0.5px;
+}
+
+.description {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: $text-secondary;
+  margin: 0 0 36px 0;
+  max-width: 480px;
+}
+
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  row-gap: 20px;
+  column-gap: 16px;
+  margin-bottom: 40px;
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+    row-gap: 16px;
+  }
+}
+
+.featureItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: $accent-navy;
+
+  .checkIcon {
+    color: $accent-navy;
+    flex-shrink: 0;
+  }
+}
+
+.alertNoticeBar {
+  background-color: #13b0ff;
+  color: $white;
+  padding: 16px 28px;
+  border-radius: 25px;
+  max-width: 350px;
+  box-shadow: 0 8px 20px rgba(19, 176, 255, 0.25);
+
+  p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    font-weight: 300;
+    margin-left: 7px;
+  }
+
+  .phoneLink {
+    color: $white;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+
+.imageColumn {
+  position: relative;
+  width: 100%;
+}
+
+.houseMaskWrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.2 / 1;
+  overflow: hidden;
+  
+
+  clip-path: polygon(
+    50% 0%, 
+    100% 22%, 
+    100% 100%, 
+    0% 100%, 
+    0% 22%
+  );
+  border-radius: 0 0 32px 32px; 
+
+  .backgroundImage {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+  }
+}

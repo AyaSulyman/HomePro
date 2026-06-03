@@ -1,0 +1,162 @@
+// Brand Theme Design Tokens
+$text-dark: #161921;
+$text-muted: #64697e;
+$text-number: #9ba0b4;
+$white: #ffffff;
+$bg-light-curve: #f0f4ff; 
+
+.sectionWrapper {
+  width: 100%;
+  padding: 100px 20px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.contentContainer {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 80px;
+  max-width: 1140px;
+  width: 100%;
+  align-items: center;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  @media (max-width: 968px) {
+    grid-template-columns: 1fr;
+    gap: 70px;
+  }
+}
+
+
+.imageColumn {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.imageFrame {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 1 / 1;
+  overflow: visible;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 40px;     
+    bottom: -40px;   
+    left: -25px;     
+    right: 25px;     
+    
+    
+    background-image: var(--bg-image);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: $bg-light-curve; 
+  
+    border-radius: 32px 180px 32px 32px; 
+    z-index: 1; 
+    
+    @media (max-width: 480px) {
+      border-radius: 24px 120px 24px 24px;
+      top: 30px;
+      bottom: -30px;
+      left: -15px;
+      right: 15px;
+    }
+  }
+}
+
+.actualImage {
+  object-fit: contain; 
+  position: relative;
+  z-index: 2; 
+  margin-left: -80px;
+  margin-top: 100px;
+}
+
+.badgeOverlay {
+  position: absolute;
+  top: 45%;
+  right: 100px;
+  width: 90px;
+  height: 90px;
+  filter: drop-shadow(0px 8px 20px rgba(21, 178, 245, 0.35));
+  z-index: 3; 
+
+  @media (max-width: 968px) {
+    right: 10px;
+  }
+}
+
+.textColumn {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.mainTitle {
+  font-size: 2.8rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: $text-dark;
+  margin: 0 0 50px 0;
+  letter-spacing: -0.5px;
+
+  @media (max-width: 640px) {
+    font-size: 2.2rem;
+    margin-bottom: 35px;
+  }
+}
+
+.stepsList {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.stepRow {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.stepNumber {
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: $text-number;
+  line-height: 1;
+  width: 40px;
+}
+
+.stepBody {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 10px;
+  align-items: flex-start;
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+.stepTitle {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: $text-dark;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.stepDescription {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: $text-muted;
+  margin: 0;
+}
