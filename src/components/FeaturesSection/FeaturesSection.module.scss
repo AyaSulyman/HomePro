@@ -8,8 +8,12 @@ $text-light-gray: #b9bdd1;
 
 .wrapper {
   width: 100%;
-  padding: 60px 20px;
+  padding: 60px 0; 
   box-sizing: border-box;
+
+  @media (max-width: 968px) {
+    padding: 0;
+  }
 }
 
 .container {
@@ -19,16 +23,17 @@ $text-light-gray: #b9bdd1;
   margin: 0 auto;
   padding: 80px 60px;
   box-sizing: border-box;
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   position: relative;
 
-  /* --- TARGETS THE SMOOTH-EDGED CURVED SVG MASK CONFIG --- */
+
   clip-path: url(#smooth-notch-mask);
 
   @media (max-width: 968px) {
-    padding: 50px 30px;
+    padding: 60px 24px;
     clip-path: none; 
-    border-radius: 24px;
+    border-radius: 0; 
+    text-align: center; 
   }
 }
 
@@ -41,51 +46,56 @@ $text-light-gray: #b9bdd1;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   padding-bottom: 40px;
 
-  @media (max-width: 850px) {
-    grid-template-columns: 1fr;
-    gap: 20px;
+  @media (max-width: 968px) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border-bottom: none;
+    padding-bottom: 0;
     margin-bottom: 40px;
+    gap: 16px;
   }
 }
 
 .mainHeading {
-  font-size: 38px; // Fixed missing unit identifier to keep compilation valid
+  font-size: 38px;
   font-weight: 700;
-  line-height: 1.2;
-  margin-left: 40px;
+  line-height: 1.25;
+  margin: 0;
   letter-spacing: -0.5px;
 
-  @media (max-width: 850px) {
-    margin-left: 0; // Standardized fallbacks for cleaner viewports
-  }
-
-  @media (max-width: 640px) {
-    font-size: 1.8rem;
+  @media (max-width: 968px) {
+    font-size: 1.95rem;
+    max-width: 320px;
   }
 }
 
 .topDescription {
-  font-size: 12px;
+  font-size: 1rem;
   line-height: 1.6;
   color: $text-light-gray;
-  margin-right: 30px; // Fixed missing unit identifier to keep compilation valid
-  margin-top: 20px;
+  margin: 0;
+  font-weight: 400;
 
-  @media (max-width: 850px) {
-    margin-right: 0;
+  @media (max-width: 968px) {
+    font-size: 0.95rem;
+    opacity: 0.85;
+    max-width: 440px;
   }
 }
 
 .featuresGrid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  column-gap: 20px;
-  row-gap: 40px;
-  justify-items: center; // Centers each feature card cluster within its respective column slot
+  column-gap: 40px;
+  row-gap: 50px;
 
-  @media (max-width: 850px) {
-    grid-template-columns: 1fr;
-    row-gap: 35px;
+  @media (max-width: 968px) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 48px; 
   }
 }
 
@@ -94,23 +104,35 @@ $text-light-gray: #b9bdd1;
   align-items: flex-start;
   gap: 24px;
   width: 100%;
-  max-width: 440px; // Groups the internal left-aligned content nicely in the center
+  max-width: 460px;
+
+  @media (max-width: 968px) {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+  }
 }
 
 .iconWrapper {
   flex-shrink: 0;
-  width: 48px;
-  height: 48px;
+  width: 56px;
+  height: 56px;
   display: flex;
   align-items: center;
   justify-content: center;
+
+  @media (max-width: 968px) {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 4px;
+  }
 }
 
 .iconImage {
-  width: 70px;
-  height: 70px;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-  margin-top:20px
 }
 
 .textContent {
@@ -118,16 +140,19 @@ $text-light-gray: #b9bdd1;
   flex-direction: column;
 
   h3 {
-    font-size: 1.25rem;
+    font-size: 1.3rem;
     font-weight: 700;
-    margin: 0 0 10px 0;
+    margin: 0 0 12px 0;
     color: $white;
+    letter-spacing: -0.2px;
   }
 }
 
 .featureDescription {
-  font-size: 0.9rem;
-  line-height: 1.5;
+  font-size: 0.95rem;
+  line-height: 1.55;
   color: $text-light-gray;
   margin: 0;
+  font-weight: 400;
+  opacity: 0.9;
 }

@@ -12,7 +12,7 @@ $coral-red: #FF5E5E;
   z-index: 100;
   
   @media (max-width: 768px) {
-    padding: 20px;
+    padding: 16px 20px;
   }
 }
 
@@ -30,6 +30,10 @@ $coral-red: #FF5E5E;
   z-index: 101;
   flex-shrink: 0; 
   margin-left: -20px;
+
+  @media (max-width: 768px) {
+    margin-left: 0;
+  }
 }
 
 .logoWrapper {
@@ -56,19 +60,16 @@ $coral-red: #FF5E5E;
   flex-direction: column;
   justify-content: space-between;
   width: 24px;
-  height: 18px;
+  height: 14px;
   background: transparent;
   border: none;
   cursor: pointer;
   padding: 0;
-  z-index: 101;
 
   .hamburgerLine {
     width: 100%;
     height: 2px;
     background-color: $white;
-    transition: all 0.3s ease;
-    transform-origin: left center;
   }
 
   @media (max-width: 768px) {
@@ -76,20 +77,7 @@ $coral-red: #FF5E5E;
   }
 }
 
-.menuOpen {
-  .hamburgerLine:nth-child(1) {
-    transform: rotate(45deg) translateY(-2px);
-  }
-  .hamburgerLine:nth-child(2) {
-    opacity: 0;
-    transform: translateX(-10px);
-  }
-  .hamburgerLine:nth-child(3) {
-    transform: rotate(-45deg) translateY(2px);
-  }
-}
 
-/* --- RESPONSIVE DESKTOP AND MOBILE MENU WRAPPER --- */
 .navMenuWrapper {
   display: flex;
   align-items: center;
@@ -100,32 +88,69 @@ $coral-red: #FF5E5E;
   position: relative;
 
   @media (max-width: 768px) {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    background-color: $navy-dark;
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 75%; 
+    height: 100vh;
+    background-color: #121e4b; 
     flex-direction: column;
     justify-content: flex-start;
-    align-items: flex-start;
-    padding: 30px 20px;
-    gap: 30px;
+    align-items: stretch;
+    padding: 0; 
+    margin-left: 0;
+    gap: 0;
+    z-index: 1500;
     box-sizing: border-box;
     
-    opacity: 0;
     visibility: hidden;
-    transform: translateY(-10px);
-    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.3s;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.3);
   }
 }
 
 .active {
   @media (max-width: 768px) {
-    opacity: 1;
     visibility: visible;
-    transform: translateY(0);
+    transform: translateX(0);
+  }
+}
+
+
+.drawerHeader {
+  display: none;
+
+  @media (max-width: 768px) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    padding: 0 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08); 
+    box-sizing: border-box;
+    width: 100%;
+
+    .logoWrapper {
+      color: $white;
+    }
+  }
+}
+
+.closeButton {
+  background: transparent;
+  border: none;
+  color: $white;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.9;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 1;
   }
 }
 
@@ -137,10 +162,13 @@ $coral-red: #FF5E5E;
 
   @media (max-width: 768px) {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center; 
+    justify-content: center;
     width: 100%;
-    gap: 24px;
-    margin: 0;
+    gap: 52px; 
+    margin-top: 60px;
+    margin-bottom: auto; 
+    flex: initial;
   }
 }
 
@@ -156,38 +184,42 @@ $coral-red: #FF5E5E;
   }
 
   @media (max-width: 768px) {
-    font-size: 1.1rem;
-    width: 100%;
+    font-size: 1.35rem; 
+    font-weight: 600;
+    width: auto;
+    text-align: center;
+    opacity: 1;
+    letter-spacing: 0.4px;
   }
 }
 
 .statusBadge {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   padding: 8px 16px;
   border-radius: 20px;
   background-color: rgba(255, 255, 255, 0.08);
   flex-shrink: 0;
 
- 
-
   @media (max-width: 768px) {
-    padding: 10px 0;
-    background-color: transparent;
+    padding: 32px 20px;
+    background-color: transparent; 
+    width: 100%;
+    justify-content: center;
+    box-sizing: border-box;
+    border-radius: 0;
+    border-top: none;
   }
 }
 
 .livePulseDot {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   background-color: $coral-red;
   border-radius: 50%;
   display: inline-block;
   position: relative;
-  box-shadow: 0 0 0 0 rgba($coral-red, 0.5);
-  animation: pulse 1.6s infinite;
-  
 }
 
 .statusText {
@@ -196,19 +228,8 @@ $coral-red: #FF5E5E;
   font-weight: 600;
   white-space: nowrap;
   
-}
-
-@keyframes pulse {
-  0% {
-    transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba($coral-red, 0.5);
-  }
-  70% {
-    transform: scale(1);
-    box-shadow: 0 0 0 6px rgba($coral-red, 0);
-  }
-  100% {
-    transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba($coral-red, 0);
+  @media (max-width: 768px) {
+    font-size: 1.2rem;
+    letter-spacing: 0.2px;
   }
 }

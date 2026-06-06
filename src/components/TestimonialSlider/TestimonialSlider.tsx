@@ -57,10 +57,10 @@ export default function TestimonialSlider() {
       </h2>
 
       <div className={styles.sliderWrapper}>
-        {/* Navigation Left Arrow */}
+        {/* Desktop Only Navigation Left Arrow */}
         <button 
           onClick={handlePrev} 
-          className={`${styles.navButton} ${styles.prev}`}
+          className={`${styles.navButton} ${styles.prev} ${styles.desktopNav}`}
           aria-label="Previous review"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -75,7 +75,6 @@ export default function TestimonialSlider() {
             <Image 
               src={currentTestimonial.platformLogo} 
               alt={currentTestimonial.platformAlt}
-             
               width={120} 
               height={30}
               priority
@@ -115,10 +114,10 @@ export default function TestimonialSlider() {
           </div>
         </div>
 
-        {/* Navigation Right Arrow */}
+        {/* Desktop Only Navigation Right Arrow */}
         <button 
           onClick={handleNext} 
-          className={`${styles.navButton} ${styles.next}`}
+          className={`${styles.navButton} ${styles.next} ${styles.desktopNav}`}
           aria-label="Next review"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -128,16 +127,43 @@ export default function TestimonialSlider() {
         </button>
       </div>
 
-      {/* Pagination Indicators */}
-      <div className={styles.pagination}>
-        {testimonialsData.map((_, index) => (
-          <button
-            key={index}
-            onClick={() => setCurrentIndex(index)}
-            className={`${styles.dot} ${index === currentIndex ? styles.activeDot : ''}`}
-            aria-label={`Go to slide ${index + 1}`}
-          />
-        ))}
+      {/* Unified Mobile + Desktop Pagination Wrapper Container */}
+      <div className={styles.controlsBar}>
+        {/* Mobile Left Action Button */}
+        <button 
+          onClick={handlePrev} 
+          className={`${styles.navButton} ${styles.prev} ${styles.mobileNav}`}
+          aria-label="Previous review mobile"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
+
+        {/* Centered Pagination Indicators */}
+        <div className={styles.pagination}>
+          {testimonialsData.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => setCurrentIndex(index)}
+              className={`${styles.dot} ${index === currentIndex ? styles.activeDot : ''}`}
+              aria-label={`Go to slide ${index + 1}`}
+            />
+          ))}
+        </div>
+
+        {/* Mobile Right Action Button */}
+        <button 
+          onClick={handleNext} 
+          className={`${styles.navButton} ${styles.next} ${styles.mobileNav}`}
+          aria-label="Next review mobile"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
       </div>
     </section>
   );
